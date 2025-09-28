@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">Portal de Parcerias Jurídicas</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                {% if current_user.is_authenticated %}
+
+                    {# O link de Painel agora usa a rota correta para Admin ou Parceiro #}
+                    {% if current_user.role == 'admin' %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_dashboard') }}">Painel Administrador</a>
+                    </li>
+                    {% elif current_user.role in ['advogado', 'bacharel'] %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('partner_dashboard') }}">Painel Parceiro</a>
+                    </li>
+                    {% endif %}
+
+                    {# Botão Indicar Cliente visível APENAS para parceiros #}
+                    {% if current_user.role in ['advogado', 'bacharel'] %}
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-sm btn-success text-white px-3 me-2" href="{{ url_for('add_client') }}" style="background-color: #28a745; border-color: #28a745;">
+                            Indicar Cliente
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('account') }}">Minha Conta ({{ current_user.username }})</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">Sair</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register') }}">Cadastro</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
